@@ -1,0 +1,15 @@
+{
+  "name": "study-pixel",
+  "private": true,
+  "scripts": {
+    "dev": "npm --prefix studybyte-upgraded/project run dev",
+    "build": "npm --prefix studybyte-upgraded/project run build",
+    "lint": "npm --prefix studybyte-upgraded/project run lint",
+    "preview": "npm --prefix studybyte-upgraded/project run preview",
+    "typecheck": "npm --prefix studybyte-upgraded/project run typecheck"
+  },
+  "dependencies": {
+    "jsqr": "^1.4.0",
+    "tesseract.js": "^7.0.0"
+  }
+}

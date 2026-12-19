@@ -1,0 +1,17 @@
+{
+  "name": "StudyByte",
+  "short_name": "StudyByte",
+  "description": "Plan, learn, play and compete.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f3efe4",
+  "theme_color": "#183f35",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
