@@ -329,25 +329,25 @@ function App() {
     <div className="app-shell">
       <aside className={`sidebar ${mobileMenuOpen ? 'sidebar-open' : ''}`}>
         <div className="brand-lockup">
-          <div className="brand-mark"><InsertHere size={22} /></div>
+          <div className="brand-mark"><InsertHere size={34} name="logo" /></div>
           <div><p className="brand-name">Study<span>byte</span></p><p className="brand-subtitle">your smart study space</p></div>
         </div>
         <div className="level-card">
-          <div className="level-icon"><InsertHere size={18} /></div>
+          <div className="level-icon"><InsertHere size={22} name="level" /></div>
           <div><p className="eyebrow">Current level</p><p className="level-title">{levelTitle} <span>{String(level).padStart(2, '0')}</span></p></div>
         </div>
         <nav className="main-nav" aria-label="Main navigation">
           <p className="nav-label">Study console</p>
           {navItems.map(({ id, label }) => (
             <button key={id} className={`nav-item ${view === id ? 'nav-item-active' : ''}`} onClick={() => selectView(id)} type="button">
-              <InsertHere size={18} />
+              <InsertHere size={22} name={`nav-${id}`} />
               <span>{label}</span>
               {id === 'work' && pendingTasks.length > 0 && <span className="nav-count">{pendingTasks.length}</span>}
             </button>
           ))}
         </nav>
         <div className="sidebar-footer">
-          <div className="profile-avatar"><InsertHere size={34} /></div>
+          <div className="profile-avatar"><InsertHere size={34} name={lab.state.profile.avatar} /></div>
           <div><strong>{lab.state.profile.name}</strong><span>{lab.state.profile.level} · {points} points</span></div>
           <button className="outline-button sm-button" type="button" onClick={() => selectView('settings')}>Settings</button>
         </div>
@@ -385,7 +385,7 @@ function App() {
                 <div className="learn-panel-top"><div><p className="eyebrow">Flashcard deck</p><h2>{learnSubject?.name ?? 'Add a subject to begin'}</h2></div><div className="deck-count">{learnCards.length ? cardIndex + 1 : 0} / {learnCards.length}</div></div>
                 <div className="subject-pills">{subjects.map((subject) => <button key={subject.id} className={`subject-pill ${learnSubject?.id === subject.id ? 'subject-pill-active' : ''}`} type="button" onClick={() => startLearning(subject)}><span className={`pill-dot dot-${subject.color}`} /><span>{subject.name}</span></button>)}</div>
                 {learnCards.length === 0 ? (
-                  <div className="empty-state"><InsertHere size={48} /><strong>No flashcards yet</strong><span>Make flashcards from your notes below, or from a chapter in Materials.</span></div>
+                  <div className="empty-state"><InsertHere size={48} name="empty" /><strong>No flashcards yet</strong><span>Make flashcards from your notes below, or from a chapter in Materials.</span></div>
                 ) : (
                   <>
                     <button className={`flashcard ${flippedCard ? 'flashcard-flipped' : ''}`} type="button" onClick={() => setFlippedCard((v) => !v)}>
@@ -438,7 +438,7 @@ function DashboardView({ subjects, tasks, pendingTasks, completedTasks, overallP
       <section className="hero-card">
         <div className="hero-copy"><div className="hero-kicker">Your focus run</div><h2>Make today count,<br /><em>one chapter at a time.</em></h2><p>You have <strong>{pendingTasks.length} tasks</strong> in your queue and <strong>{chapters} chapters</strong> ready to play.</p><div className="hero-buttons"><button className="light-button" type="button" onClick={() => onView('challenges')}>Start a challenge</button><button className="text-button light-text" type="button" onClick={() => onView('arcade')}>Open the arcade</button></div></div>
         <div className="hero-progress"><div className="orbit orbit-one" /><div className="orbit orbit-two" /><div className="progress-ring"><span>{overallProgress}<small>%</small></span></div><div className="progress-caption"><span className="status-dot" /> Task progress</div></div>
-        <div className="hero-slot"><InsertHere size={96} /></div>
+        <div className="hero-slot"><InsertHere size={110} name="hero" /></div>
       </section>
 
       <section className="stat-grid">
@@ -462,14 +462,14 @@ function DashboardView({ subjects, tasks, pendingTasks, completedTasks, overallP
 
       <section className="panel lab-panel">
         <PanelHeading eyebrow="Leaderboard" title="Top players" action={<button className="link-action" type="button" onClick={() => onView('leaderboard')}>Full board</button>} />
-        <ol className="board">{top.map((r, i) => <li key={r.nickname} className={`board-row ${r.nickname === meName ? 'board-me' : ''}`}><span className="board-rank">{i + 1}</span><InsertHere size={32} /><strong>{r.nickname}</strong><span className="board-points">{r.points} pts</span></li>)}</ol>
+        <ol className="board">{top.map((r, i) => <li key={r.nickname} className={`board-row ${r.nickname === meName ? 'board-me' : ''}`}><span className="board-rank">{i + 1}</span><InsertHere size={32} name="player" /><strong>{r.nickname}</strong><span className="board-points">{r.points} pts</span></li>)}</ol>
       </section>
     </div>
   );
 }
 
 function StatCard({ label, value, detail, tone }: { label: string; value: string; detail: string; tone: string }) {
-  return <div className={`stat-card stat-${tone}`}><div className="stat-icon"><InsertHere size={22} /></div><div><p className="stat-label">{label}</p><p className="stat-value">{value}</p><p className="stat-detail">{detail}</p></div></div>;
+  return <div className={`stat-card stat-${tone}`}><div className="stat-icon"><InsertHere size={30} name={`stat-${tone}`} /></div><div><p className="stat-label">{label}</p><p className="stat-value">{value}</p><p className="stat-detail">{detail}</p></div></div>;
 }
 
 function PanelHeading({ eyebrow, title, action }: { eyebrow: string; title: string; action?: ReactNode }) {
@@ -480,7 +480,7 @@ function SubjectCard({ subject, onClick, onPlay }: { subject: Subject; onClick: 
   return (
     <div className="subject-wrap">
       <button className={`subject-card subject-${subject.color}`} type="button" onClick={onClick}>
-        <div className="subject-top"><div className="subject-icon"><InsertHere size={22} /></div></div>
+        <div className="subject-top"><div className="subject-icon"><InsertHere size={32} name={`subject-${subject.code.toLowerCase()}`} /></div></div>
         <p className="subject-code">{subject.code}</p><h3>{subject.name}</h3>
         <div className="subject-footer"><span>Open learn lab</span></div>
       </button>
@@ -503,7 +503,7 @@ function TaskRow({ task, subject, onToggle }: { task: Task; subject?: Subject; o
 }
 
 function EmptyState({ label, detail }: { label: string; detail: string }) {
-  return <div className="empty-state"><InsertHere size={40} /><strong>{label}</strong><span>{detail}</span></div>;
+  return <div className="empty-state"><InsertHere size={44} name="empty" /><strong>{label}</strong><span>{detail}</span></div>;
 }
 
 function WorkView({ tasks, subjectById, onAddTask, onToggleTask }: { tasks: Task[]; subjectById: Map<string, Subject>; onAddTask: () => void; onToggleTask: (task: Task) => Promise<void> }) {
@@ -513,7 +513,7 @@ function WorkView({ tasks, subjectById, onAddTask, onToggleTask }: { tasks: Task
   return (
     <div className="view-page">
       <section className="page-heading heading-row"><div><p className="eyebrow accent-eyebrow">My work / task control</p><h1>Your work, <span>sorted.</span></h1><p className="page-intro">One calm queue for homework, revision, projects and tests. Each finished task earns 10 points.</p></div><button className="primary-button" type="button" onClick={onAddTask}>Add a task</button></section>
-      <section className="work-summary"><div className="work-summary-copy"><div className="summary-icon"><InsertHere size={28} /></div><div><p className="eyebrow">Queue</p><h2>Small steps create big momentum.</h2><p>Clear one task and your progress bar moves with you.</p></div></div><div className="summary-progress"><div className="summary-progress-top"><span>Queue progress</span><strong>{pct}%</strong></div><div className="progress-track"><span style={{ width: `${pct}%` }} /></div></div></section>
+      <section className="work-summary"><div className="work-summary-copy"><div className="summary-icon"><InsertHere size={34} name="work-summary" /></div><div><p className="eyebrow">Queue</p><h2>Small steps create big momentum.</h2><p>Clear one task and your progress bar moves with you.</p></div></div><div className="summary-progress"><div className="summary-progress-top"><span>Queue progress</span><strong>{pct}%</strong></div><div className="progress-track"><span style={{ width: `${pct}%` }} /></div></div></section>
       <section className="panel full-panel">
         <div className="panel-heading"><div><p className="eyebrow">Your tasks</p><h2>{filtered.length} {filter === 'done' ? 'completed' : filter === 'open' ? 'open' : 'total'} tasks</h2></div>
           <div className="filter-tabs">{(['all', 'open', 'done'] as const).map((item) => <button key={item} className={filter === item ? 'filter-active' : ''} type="button" onClick={() => setFilter(item)}>{item === 'all' ? 'All tasks' : item === 'open' ? 'Open' : 'Completed'}</button>)}</div></div>

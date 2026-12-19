@@ -12,7 +12,7 @@ export const THEMES: Array<{ id: ThemeId; label: string; swatch: string }> = [
   { id: 'sunset', label: 'Sunset', swatch: '#ffb270' },
   { id: 'grape', label: 'Grape', swatch: '#c9a7f5' },
 ];
-export const HEROES = ['hero-1', 'hero-2', 'hero-3', 'hero-4', 'hero-5', 'hero-6'];
+export const HEROES = ['hero-1', 'hero-2', 'hero-3'];
 export const LEVELS = ['Grade 5', 'Grade 8', 'Grade 10', 'O Level', 'A Level', 'University'];
 export const TOPIC_CHOICES = ['Mathematics', 'Biology', 'History', 'Creative Arts', 'Chemistry', 'Physics', 'English', 'Geography', 'Computer Science', 'Languages'];
 
@@ -53,7 +53,7 @@ function load(): LabState {
     if (!raw) return base;
     const saved = JSON.parse(raw) as Partial<LabState>;
     const merged: LabState = { ...base, ...saved, profile: { ...base.profile, ...(saved.profile ?? {}) } };
-    if (!merged.profile.avatar.startsWith('hero-')) merged.profile.avatar = HEROES[0];
+    if (!HEROES.includes(merged.profile.avatar)) merged.profile.avatar = HEROES[0];
     const today = todayKey();
     if (merged.lastVisit !== today) {
       const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);

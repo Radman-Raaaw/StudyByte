@@ -48,7 +48,7 @@ export function ChallengesView({ subjects, lab, now, onPlayChapter, onFinish, on
       {!challenge && (
         <section className="panel lab-panel">
           {chapters.length === 0 ? (
-            <div className="empty-state"><InsertHere size={48} /><strong>You need a chapter first</strong><span>Scan a page or paste text in Materials, then come back here.</span>
+            <div className="empty-state"><InsertHere size={48} name="empty" /><strong>You need a chapter first</strong><span>Scan a page or paste text in Materials, then come back here.</span>
               <button className="primary-button" type="button" onClick={goMaterials}>Go to Materials</button></div>
           ) : (
             <>
@@ -56,7 +56,7 @@ export function ChallengesView({ subjects, lab, now, onPlayChapter, onFinish, on
               <p className="eyebrow">Difficulty</p>
               <div className="difficulty-grid">{DIFFICULTIES.map((d) => (
                 <button key={d.id} type="button" className={`difficulty-card ${level === d.id ? 'difficulty-on' : ''}`} onClick={() => setLevel(d.id)}>
-                  <InsertHere size={28} /><strong>{d.label}</strong><span>{d.note}</span><span>{d.base} base points</span>
+                  <InsertHere size={34} name={`difficulty-${d.id}`} /><strong>{d.label}</strong><span>{d.note}</span><span>{d.base} base points</span>
                 </button>
               ))}</div>
               <button className="primary-button" type="button" onClick={assign}>Assign me a random chapter</button>
@@ -128,7 +128,7 @@ export function ArcadeView({ subjects, lab, onPlay, onNotice }: { subjects: LabS
       <Heading eyebrow="Arcade / game maker" title="StudyBot builds a game from your material." intro="Pick something you have added, choose how hard it should be, and StudyBot decides which 2D game to make and sets the rules." />
       <section className="panel lab-panel">
         {sources.length === 0 ? (
-          <div className="empty-state"><InsertHere size={48} /><strong>Nothing to play with yet</strong><span>Add a chapter in Materials or write notes in the Learn lab, then StudyBot can build a game.</span></div>
+          <div className="empty-state"><InsertHere size={48} name="empty" /><strong>Nothing to play with yet</strong><span>Add a chapter in Materials or write notes in the Learn lab, then StudyBot can build a game.</span></div>
         ) : (
           <>
             <label className="lab-label">Material<select value={chosen} onChange={(event) => setSource(event.target.value)}>{sources.map((s) => <option key={s.value} value={s.value}>{s.label}</option>)}</select></label>
@@ -145,7 +145,7 @@ export function ArcadeView({ subjects, lab, onPlay, onNotice }: { subjects: LabS
       </section>
       {spec && (
         <section className="panel lab-panel">
-          <div className="slot-row"><InsertHere size={64} /><div><p className="eyebrow">Your game is ready</p><h2>{spec.title}</h2></div></div>
+          <div className="slot-row"><InsertHere size={64} name="game-ready" /><div><p className="eyebrow">Your game is ready</p><h2>{spec.title}</h2></div></div>
           <p className="reader-body">{GAME_INFO[spec.kind].how}</p>
           <p className="form-helper">Why this game: {spec.why}</p>
           <div className="lab-actions"><button className="primary-button" type="button" onClick={() => onPlay(spec, spec.title, code)}>Play</button><button className="outline-button" type="button" onClick={create}>Build another</button></div>
@@ -170,7 +170,7 @@ export function LeaderboardView({ rows, me, online, loading, onRefresh }: { rows
           <span className="muted-copy">{online ? 'Live board shared with everyone using this site.' : 'Offline sample board. Run the leaderboard SQL in Supabase to make it live.'}</span></div>
         <ol className="board">{sorted.map((r, i) => (
           <li key={r.nickname} className={`board-row ${r.nickname === me.nickname ? 'board-me' : ''}`}>
-            <span className="board-rank">{i + 1}</span><InsertHere size={32} /><strong>{r.nickname}{r.nickname === me.nickname ? ' (you)' : ''}</strong><span className="board-points">{r.points} pts</span>
+            <span className="board-rank">{i + 1}</span><InsertHere size={32} name="player" /><strong>{r.nickname}{r.nickname === me.nickname ? ' (you)' : ''}</strong><span className="board-points">{r.points} pts</span>
           </li>
         ))}</ol>
       </section>

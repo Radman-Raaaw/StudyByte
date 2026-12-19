@@ -69,7 +69,7 @@ export function MaterialsView({ subjects, lab, onGame, onNotice }: { subjects: L
     <div className="view-page">
       <Heading eyebrow="Materials / your books" title="Bring in your own books and notes." intro="Take a photo of a book page, a QR code or a barcode, or paste text. StudyBot turns it into chapters you can study, play and be challenged on." />
       <section className="panel lab-panel">
-        <div className="slot-row"><InsertHere size={56} label="insert here" /><div><p className="eyebrow">Add a chapter</p><p className="muted-copy">Photos are read in your browser. Nothing is uploaded to a server of ours.</p></div></div>
+        <div className="slot-row"><InsertHere size={56} name="materials-add" /><div><p className="eyebrow">Add a chapter</p><p className="muted-copy">Photos are read in your browser. Nothing is uploaded to a server of ours.</p></div></div>
         <form className="modal-form" onSubmit={save}>
           <div className="form-grid">
             <label>Subject<select value={code} onChange={(event) => setCode(event.target.value)}>{subjects.map((s) => <option key={s.id} value={s.code}>{s.name}</option>)}</select></label>
@@ -91,7 +91,7 @@ export function MaterialsView({ subjects, lab, onGame, onNotice }: { subjects: L
       </section>
       <section className="panel lab-panel">
         <p className="eyebrow">Your chapters</p>
-        {chapters.length === 0 && <div className="empty-state"><InsertHere size={48} /><strong>No materials yet</strong><span>Scan a page or paste text above. Your chapters will show up here.</span></div>}
+        {chapters.length === 0 && <div className="empty-state"><InsertHere size={48} name="empty" /><strong>No materials yet</strong><span>Scan a page or paste text above. Your chapters will show up here.</span></div>}
         <div className="lab-grid">{chapters.map((c) => (
           <div key={c.id} className={`lab-card ${openId === c.id ? 'lab-card-active' : ''}`}>
             <strong>{c.title}</strong>

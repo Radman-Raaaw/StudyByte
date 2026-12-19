@@ -45,12 +45,12 @@ export function PersonaliseFields({ draft, onChange, showTopics }: FieldsProps) 
 }
 
 const previews = [
-  { title: 'Game maker', text: 'StudyBot builds 2D games from your own books.' },
-  { title: 'Scan your books', text: 'Photo, QR code or barcode becomes a chapter.' },
-  { title: 'Timed challenges', text: 'A random chapter against the clock.' },
-  { title: 'Leaderboard', text: 'Earn points and climb the board.' },
-  { title: 'StudyBot chat', text: 'Summaries, plans and answers, built in.' },
-  { title: 'Grade predictor', text: 'See where your marks are heading.' },
+  { name: 'preview-games', title: 'Game maker', text: 'StudyBot builds 2D games from your own books.' },
+  { name: 'preview-scan', title: 'Scan your books', text: 'Photo, QR code or barcode becomes a chapter.' },
+  { name: 'preview-challenge', title: 'Timed challenges', text: 'A random chapter against the clock.' },
+  { name: 'preview-board', title: 'Leaderboard', text: 'Earn points and climb the board.' },
+  { name: 'preview-bot', title: 'StudyBot chat', text: 'Summaries, plans and answers, built in.' },
+  { name: 'preview-grades', title: 'Grade predictor', text: 'See where your marks are heading.' },
 ];
 
 export function Welcome({ initial, onFinish }: { initial: Profile; onFinish: (profile: Profile) => void }) {
@@ -65,14 +65,14 @@ export function Welcome({ initial, onFinish }: { initial: Profile; onFinish: (pr
   return (
     <div className="welcome">
       <div className="welcome-card">
-        <div className="brand-lockup welcome-brand"><InsertHere size={34} label="insert here" /><div><p className="brand-name">Study<span>byte</span></p><p className="brand-subtitle">your smart study space</p></div></div>
+        <div className="brand-lockup welcome-brand"><InsertHere size={34} name="logo" /><div><p className="brand-name">Study<span>byte</span></p><p className="brand-subtitle">your smart study space</p></div></div>
         {step === 0 ? (
           <>
             <h1>Level up your homework.</h1>
             <p className="page-intro">Scan your books, play games StudyBot builds for you and beat timed challenges. Here is a peek at what is inside.</p>
-            <div className="preview-grid">{previews.map(({ title, text }) => <div key={title} className="preview-card"><InsertHere size={28} /><strong>{title}</strong><span>{text}</span></div>)}</div>
+            <div className="preview-grid">{previews.map(({ name, title, text }) => <div key={title} className="preview-card"><InsertHere size={34} name={name} /><strong>{title}</strong><span>{text}</span></div>)}</div>
             <p className="eyebrow">Choose your hero</p>
-            <div className="chip-row">{HEROES.map((hero, i) => <button key={hero} type="button" className={`chip hero-chip ${draft.avatar === hero ? 'chip-on' : ''}`} onClick={() => change({ avatar: hero })} aria-label={`Hero ${i + 1}`}><InsertHere size={34} /><span>Hero {i + 1}</span></button>)}</div>
+            <div className="chip-row">{HEROES.map((hero, i) => <button key={hero} type="button" className={`chip hero-chip ${draft.avatar === hero ? 'chip-on' : ''}`} onClick={() => change({ avatar: hero })} aria-label={`Hero ${i + 1}`}><InsertHere size={40} name={hero} /><span>Hero {i + 1}</span></button>)}</div>
             <label className="welcome-name">Nickname (no real names, please)<input value={draft.name} onChange={(event) => change({ name: event.target.value.slice(0, 16) })} placeholder="e.g. PixelPanda" /></label>
             <button className="primary-button full-button" type="button" onClick={() => { if (!draft.name.trim()) change({ name: 'Player 1' }); setStep(1); }}>Press start</button>
             <p className="form-helper">No password needed. This demo uses sample data only.</p>
